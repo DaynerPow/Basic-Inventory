@@ -10,6 +10,7 @@ namespace Basic_Inventory
     {
         static void Main(string[] args)
         {
+
         }
     }
 }
