@@ -9,41 +9,45 @@ namespace Basic_Inventory
 {
     internal class InventoryService
     {
-        Player player = new Player("Hero", 50, 10, 100, 100, 500, 250);
-
-        List<Item> inventory = new List<Item>();
-        const int maxSlots = 10;
-
-        public void AddItem(Item item)
+        public void AddItem(Player player, Item item)
         {
-            if (inventory.Count >= maxSlots)
-                throw new Exception("Inventory is full");
+            if (item == null)
+                throw new ArgumentException("Item can`t be null");
+            if (player.Inventory.Count > Player.maxSlots)
+                throw new InvalidOperationException("Inventory is full");
 
-            inventory.Add(item);
+            player.Inventory.Add(item);
         }
 
-        public void DeleteItem(int id)
+        public void DeleteItem(Player player, int id)
         {
-            inventory.RemoveAll(item => item.id == id);
+            Item item = player.Inventory.FirstOrDefault(i => i.id == id);
+            if (item == null)
+                throw new InvalidOperationException("Item doesn`t exsist");
+            player.Inventory.Remove(item);
         }
 
-        public void ShowInventory()
+        public void ShowInventory(Player player)
         {
-            foreach (Item item in inventory)
+            if (player.Inventory.Count == 0)
+                throw new InvalidOperationException("Inventory is empty");
+
+            Console.WriteLine(player.name + " inventory");
+            foreach (Item item in player.Inventory)
             {
                 Console.WriteLine(item.id + ". " + item.name + " , cost: " + item.cost);
             }
         }
 
-        public void UseItem(int id)
+        public void UseItem(int id, Player player)
         {
-            Item item = inventory.FirstOrDefault(i => i.id == id);
+            Item item = player.Inventory.FirstOrDefault(i => i.id == id);
 
             if (item == null)
                 throw new Exception("No Item found");
 
-            item.Use();
-            inventory.Remove(item);
+            item.Use(player);
+            player.Inventory.Remove(item);
         }
     }
 }

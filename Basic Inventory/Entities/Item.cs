@@ -8,7 +8,6 @@ namespace Basic_Inventory.Entities
 {
     internal class Item
     {
-        private Player player;
 
         private static Random rnd = new Random();
 
@@ -18,17 +17,17 @@ namespace Basic_Inventory.Entities
         public string name { get; private set; }
         public int cost { get; private set; }
 
-        public Item(string name, int cost, Player player)
+        public Item(string name, int cost)
         {
             this.id = autoInc++;
             this.name = name;
             this.cost = cost;
-            this.player = player;
         }
 
-        public void Use()
+        public void Use(Player player)
         {
             player.AddHealth(rnd.Next(1, 20));
+            //Як говорили мудреці, хай буде так, ніж ніяк.    Так же?
         }
     }
 }

@@ -8,28 +8,31 @@ namespace Basic_Inventory.Entities
 {
     internal class Player
     {
-        private string name { get; }
+        public string name { get; }
 
-        private int health { get; set; }
-        private int maxHealth { get; set; }
+        public int health { get; private set; }
+        public int maxHealth { get; private set; }
 
-        private int mana { get; set; }
-        private int maxMana { get; set; }
+        public int mana { get; private set; }
+        public int maxMana { get; private set; }
 
-        private int energy { get; set; }
-        private int maxEnergy { get; set; }
+        public int energy { get; private set; }
+        public int maxEnergy { get; private set; }
 
-        public Player(string name, int health, int mana, int energy, int maxHealth, int maxMana, int maxEnergy)
+        public List<Item> Inventory { get; } = new List<Item>();
+        public const int maxSlots = 10;
+
+        public Player(string name, int maxHealth, int maxMana, int maxEnergy)
         {
             this.name = name;
-
-            this.health = health;
+            
+            this.health = maxHealth;
             this.maxHealth = maxHealth;
 
-            this.mana = mana;
+            this.mana = maxMana;
             this.maxMana = maxMana;
 
-            this.energy = energy;
+            this.energy = maxEnergy;
             this.maxEnergy = maxEnergy;
         }
 
