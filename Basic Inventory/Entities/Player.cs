@@ -36,14 +36,32 @@ namespace Basic_Inventory.Entities
             this.maxEnergy = maxEnergy;
         }
 
+        public int AddStat(int current, int max, int amount)
+        {
+            current += amount;
+
+            if (current > max)
+                current = max;
+
+            if (current <= 0)
+                throw new ArgumentException("Characteristic of the player can`t be 0 or smaller");
+
+            return current;
+        }
+
         public void AddHealth(int amount)
         {
-            this.health += amount; 
+            this.health = AddStat(health, maxHealth, amount);
+        }
 
-            if (this.health > this.maxHealth)
-            {
-                this.health = this.maxHealth;
-            }
+        public void AddMana(int amount)
+        {
+            this.mana = AddStat(mana, maxMana, amount);
+        }
+
+        public void AddEnergy(int amount)
+        {
+            this.energy = AddStat(energy, maxEnergy, amount);
         }
     }
 }
