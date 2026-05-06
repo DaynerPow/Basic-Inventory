@@ -1,4 +1,5 @@
 ﻿using Basic_Inventory.Entities;
+using Basic_Inventory.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +10,12 @@ namespace Basic_Inventory
 {
     internal class InventoryService
     {
+        private readonly UseService _useService;
+        public InventoryService(UseService useItemService)
+        {
+            _useService = useItemService;
+        }
+
         public void AddItem(Player player, Item item)
         {
             if (item == null)
@@ -39,15 +46,44 @@ namespace Basic_Inventory
             }
         }
 
-        public void UseItem(int id, Player player)
+        //хотів зробити Use по іншому, але часу у мене було впритик
+        public void UseItemHeal(int id, Player player, int min, int max)
         {
             Item item = player.Inventory.FirstOrDefault(i => i.id == id);
 
             if (item == null)
                 throw new Exception("No Item found");
 
-            item.Use(player);
-            player.Inventory.Remove(item);
+            _useService.UseAddHealth(item, player, min, max);
+
+            if (item.isExpendable)
+                player.Inventory.Remove(item);
+        }
+
+        public void UseItemMana(int id, Player player, int min, int max)
+        {
+            Item item = player.Inventory.FirstOrDefault(i => i.id == id);
+
+            if (item == null)
+                throw new Exception("No Item found");
+
+            _useService.UseAddMana(item, player, min, max);
+
+            if (item.isExpendable)
+                player.Inventory.Remove(item);
+        }
+
+        public void UseItemEnergy(int id, Player player, int min, int max)
+        {
+            Item item = player.Inventory.FirstOrDefault(i => i.id == id);
+
+            if (item == null)
+                throw new Exception("No Item found");
+
+            _useService.UseAddEnergy(item, player, min, max);
+
+            if (item.isExpendable)
+                player.Inventory.Remove(item);
         }
     }
 }
